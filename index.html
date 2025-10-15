@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="es">
+  <link rel="icon" type="image/png" href="logopestaña.png">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MisRecetasPro - Recetas Compartidas</title>
+
+<!-- Slick CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"/>
+
+<!-- Tipografía moderna -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --color-50: #FEEBE7;
+    --color-100: #FCC6BB;
+    --color-200: #FAA18F;
+    --color-300: #F87C63;
+    --color-400: #F54927;
+    --color-500: #F4320B;
+    --color-600: #C82909;
+    --color-700: #9C2007;
+    --color-800: #701705;
+    --color-900: #440E03;
+    --color-950: #180501;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--color-950);
+    color: var(--color-50);
+  }
+
+  /* ===== NAVBAR ULTRA-PRO con LOGO ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 60px;
+    background: rgba(12, 12, 12, 0.45);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(12, 12, 12, 0.75);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-brand:hover {
+    transform: translateY(-2px);
+  }
+
+  .nav-logo-img {
+    height: 42px;
+    width: auto;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-brand:hover .nav-logo-img {
+    transform: scale(1.05);
+  }
+
+  nav .nav-center {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    color: #f1f1f1;
+    font-weight: 600;
+    font-size: 15px;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-300), var(--color-100));
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  nav ul li a:hover {
+    color: var(--color-200);
+  }
+
+  nav ul li a:hover::after {
+    width: 100%;
+  }
+
+  .login-btn {
+    background: linear-gradient(135deg, var(--color-50) 0%, var(--color-100) 100%);
+    color: var(--color-600);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(244, 50, 11, 0.2);
+  }
+
+  .login-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(244, 50, 11, 0.4);
+    background: linear-gradient(135deg, var(--color-100) 0%, var(--color-200) 100%);
+  }
+
+  .auth-menu {
+    position: relative;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(20px);
+    min-width: 200px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    border-radius: 12px;
+    padding: 12px 0;
+    top: 100%;
+    margin-top: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .dropdown-content.active {
+    display: block;
+    animation: slideDown 0.3s ease;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .dropdown-content a,
+  .dropdown-content button {
+    color: #f1f1f1;
+    padding: 14px 24px;
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+
+  .dropdown-content a:hover,
+  .dropdown-content button:hover {
+    background: rgba(244, 50, 11, 0.15);
+    color: var(--color-200);
+    padding-left: 32px;
+  }
+
+  .dropdown-content a:first-child {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .dropdown-content a:last-child,
+  .dropdown-content button:last-child {
+    border-radius: 0 0 10px 10px;
+  }
+
+  /* ===== CARRUSEL ===== */
+  .section-project {
+    padding: 0;
+    position: relative;
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 25%, #1a1a2e 50%, #0f3460 75%, var(--color-950) 100%);
+    overflow: hidden;
+  }
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .section-project::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(244, 50, 11, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(244, 50, 11, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .section-project::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.55);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .project-carousel {
+    position: relative;
+    padding: 95px;
+    max-width: 1400px;
+    margin: 0 auto;
+    z-index: 2;
+  }
+
+  .project-strip {
+    margin: 100px 0;
+    filter: blur(10px);
+  }
+
+  .project-strip .project {
+    cursor: pointer;
+    padding: 5px;
+  }
+
+  .project-strip img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .project-screen {
+    width: 1050px;
+    height: 617px;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .project-screen .project-detail {
+    width: 790px;
+    height: 493px;
+    position: relative;
+    margin: 32px auto 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .project-screen .project-detail .project {
+    float: left;
+  }
+
+  .project-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+    opacity: 0.75;
+  }
+
+  .screen-frame {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url("https://dl.dropboxusercontent.com/u/26808427/cdn/experiments/training/macbook-frame.png") center/contain no-repeat;
+  }
+
+  /* ===== TÍTULO Y ESLOGAN ===== */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    pointer-events: none;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .hero-overlay h2 {
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow:
+      0 4px 20px rgba(0,0,0,0.6),
+      0 0 10px rgba(0,0,0,0.8);
+    margin-bottom: 12px;
+  }
+
+  .hero-overlay p {
+    font-size: 28px;
+    font-weight: 400;
+    color: #f1f1f1;
+    max-width: 700px;
+    line-height: 1.4;
+    text-shadow:
+      0 2px 10px rgba(0,0,0,0.5),
+      0 0 6px rgba(0,0,0,0.7);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 80px 40px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, var(--color-800) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(244, 50, 11, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(244, 50, 11, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero h2 {
+    font-size: 48px;
+    color: var(--color-50);
+    margin-bottom: 20px;
+    font-weight: 800;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--color-100);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== CONTAINER MISRECETAS ===== */
+  #misrecetas-container {
+    background: linear-gradient(135deg, var(--color-950) 0%, var(--color-900) 50%, #1a1a2e 100%);
+    min-height: 100vh;
+    color: #fff;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #misrecetas-container::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(244, 50, 11, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  #misrecetas-container::after {
+    content: '';
+    position: absolute;
+    bottom: 10%;
+    left: -5%;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(244, 50, 11, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  #misrecetas-container header {
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  #misrecetas-container h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    color: var(--color-100);
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--color-200);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+  }
+
+  section {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  #filtroReceta {
+    width: 100%;
+    max-width: 600px;
+    padding: 15px 25px;
+    margin: 0 auto 30px;
+    display: block;
+    font-size: 1rem;
+    border: 2px solid rgba(252, 198, 187, 0.3);
+    border-radius: 50px;
+    background: rgba(68, 14, 3, 0.4);
+    color: #fff;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  #filtroReceta::placeholder {
+    color: rgba(252, 198, 187, 0.6);
+  }
+
+  #filtroReceta:focus {
+    outline: none;
+    border-color: var(--color-300);
+    background: rgba(68, 14, 3, 0.6);
+    box-shadow: 0 0 20px rgba(244, 50, 11, 0.3);
+  }
+
+  #tablaRecetas {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    border: none;
+  }
+
+  #tablaRecetas thead tr {
+    background: linear-gradient(90deg, rgba(244, 50, 11, 0.2), rgba(200, 41, 9, 0.15));
+    backdrop-filter: blur(10px);
+  }
+
+  #tablaRecetas th {
+    padding: 18px 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-100);
+    border: none;
+  }
+
+  #tablaRecetas th:first-child {
+    border-radius: 10px 0 0 10px;
+  }
+
+  #tablaRecetas th:last-child {
+    border-radius: 0 10px 10px 0;
+  }
+
+  #tablaRecetas tbody tr {
+    background: rgba(68, 14, 3, 0.3);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  #tablaRecetas tbody tr:hover {
+    background: rgba(244, 50, 11, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(244, 50, 11, 0.2);
+  }
+
+  #tablaRecetas td {
+    padding: 18px 15px;
+    border: none;
+    color: var(--color-200);
+  }
+
+  #tablaRecetas tbody tr td:first-child {
+    border-radius: 10px 0 0 10px;
+    font-weight: 600;
+    color: var(--color-100);
+  }
+
+  #tablaRecetas tbody tr td:last-child {
+    border-radius: 0 10px 10px 0;
+  }
+
+  .btn-fav {
+    background: linear-gradient(135deg, var(--color-400), var(--color-500));
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(244, 50, 11, 0.3);
+  }
+
+  .btn-fav:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(244, 50, 11, 0.5);
+  }
+
+  .btn-fav:active {
+    transform: scale(0.95);
+  }
+
+  [id^="contador-"] {
+    display: inline-block;
+    margin-left: 10px;
+    background: rgba(244, 50, 11, 0.3);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-width: 30px;
+    text-align: center;
+    color: var(--color-100);
+  }
+
+  /* ===== QUIENES SOMOS ===== */
+  .quienes-somos {
+    padding: 100px 40px;
+    background: linear-gradient(135deg, var(--color-900) 0%, var(--color-800) 50%, #1a1a2e 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quienes-somos::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(244, 50, 11, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  
+  .quienes-somos::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    right: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(244, 50, 11, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .quienes-somos h3 {
+    font-size: 40px;
+    color: var(--color-200);
+    margin-bottom: 30px;
+    font-weight: 800;
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+  }
+
+  .quienes-somos h3::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-400), var(--color-300), var(--color-400));
+    border-radius: 2px;
+    box-shadow: 0 0 20px rgba(244, 50, 11, 0.5);
+  }
+
+  .quienes-somos p {
+    font-size: 16px;
+    color: var(--color-100);
+    max-width: 850px;
+    margin: 50px auto 0;
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: linear-gradient(135deg, var(--color-900) 0%, var(--color-800) 50%, #1a1a2e 100%);
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 50px;
+    color: var(--color-50);
+    border-top: 3px solid var(--color-500);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  footer::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(244, 50, 11, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  
+  footer::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    right: 20%;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(244, 50, 11, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  footer div {
+    position: relative;
+    z-index: 1;
+  }
+
+  footer div h4 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-weight: 800;
+    color: var(--color-100);
+  }
+
+  footer p, footer a {
+    color: var(--color-200);
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+    display: block;
+  }
+
+  footer a:hover {
+    color: var(--color-100);
+    text-decoration: underline;
+    transform: translateX(6px);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+      gap: 16px;
+      padding: 12px 20px;
+    }
+
+    nav .nav-center {
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    nav ul {
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    nav ul li a {
+      display: block;
+      padding: 8px 0;
+    }
+
+    .hero-overlay h2 {
+      font-size: 48px;
+    }
+
+    .hero-overlay p {
+      font-size: 22px;
+    }
+
+    .hero h2 {
+      font-size: 36px;
+    }
+
+    .quienes-somos {
+      padding: 60px 20px;
+    }
+
+    .quienes-somos h3 {
+      font-size: 32px;
+    }
+
+    .project-screen {
+      width: 90vw;
+      height: 52.9vw;
+    }
+
+    .project-screen .project-detail {
+      width: 67.6vw;
+      height: 42.2vw;
+    }
+
+    .screen-frame {
+      width: 90vw;
+      height: 52.9vw;
+    }
+
+    #misrecetas-container h1 {
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+    }
+
+    #tablaRecetas {
+      font-size: 0.85rem;
+    }
+
+    #tablaRecetas th,
+    #tablaRecetas td {
+      padding: 12px 8px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    nav h1 {
+      font-size: 22px;
+    }
+
+    .hero-overlay h2 {
+      font-size: 36px;
+    }
+
+    .hero-overlay p {
+      font-size: 18px;
+    }
+
+    .hero h2 {
+      font-size: 28px;
+    }
+
+    .hero p {
+      font-size: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR CON LOGO -->
+  <nav>
+    <div class="nav-brand">
+      <a href="index.html">
+        <img src="logo recetas.png" alt="Logo MisRecetasPro" class="nav-logo-img">
+      </a>
+    </div>
+    <div class="nav-center">
+      <ul>
+        <li><a href="recetanueva.html">Receta nueva</a></li>
+        <li><a href="misrecetasfav.html">Mis Recetas Fav</a></li>
+      </ul>
+      <div class="auth-menu">
+        <button class="login-btn" id="authBtn">Iniciar Sesión</button>
+        <div class="dropdown-content" id="authDropdown">
+          <a href="login.html">Iniciar Sesión</a>
+          <a href="https://www.google.com/" id="SalirPagina">Salir</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CARRUSEL + TÍTULO -->
+  <section class="section section-project">
+    <div class="hero-overlay">
+      <h2>MisRecetasPro</h2>
+      <p>Descubre, comparte y disfruta el sabor de la comunidad</p>
+    </div>
+    <div class="project-carousel">
+      <div class="project-strip">
+        <div class="project"><img src="https://www.cocinacaserayfacil.net/wp-content/uploads/2020/03/Recetas-faciles-de-cocinar-y-sobrevivir-en-casa-al-coronavirus_2.jpg" alt=""></div>
+        <div class="project"><img src="https://www.elheraldo.hn/binrepository/1260x945/0c0/0d0/none/45933/VUCD/baleadas_5864386_20231025150715.jpg" alt=""></div>
+        <div class="project"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrJS5OhkMoKK7lk1I1pP_Ba2bPUk6R2gxdQw&s" alt=""></div>
+        <div class="project"><img src="https://okdiario.com/img/2024/10/06/comidas-rapidas-y-balanceadas_-resuelvelas-en-menos-de-20-minutos.jpg" alt=""></div>
+        <div class="project"><img src="https://www.finedininglovers.com/es/sites/g/files/xknfdk1706/files/styles/open_graph_image/public/2023-07/10%20comidas%20ra%CC%81pidas%20en%2015%20min.jpg?itok=JbNqRwg4" alt=""></div>
+        <div class="project"><img src="https://i.ytimg.com/vi/syVmHU8RZrA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAhtHRb6onTG2R2du14dkz9GC2v5Q" alt=""></div>
+        <div class="project"><img src="https://media.hellofresh.com/w_3840,q_auto,f_auto,c_fill,fl_lossy/hellofresh_website/es/cms/SEO/recipes/albondigas-caseras-de-cerdo-con-salsa-barbacoa.jpeg" alt=""></div>
+        <div class="project"><img src="https://img.100r.systems/img/cb1899a13c18d8e662cb910a96ce1369.jpg" alt=""></div>
+        <div class="project"><img src="https://venamicocina.com/wp-content/uploads/2023/04/comidas-caseras-espanolas-faciles.jpg" alt=""></div>
+        <div class="project"><img src="https://media.hellofresh.com/w_3840,q_auto,f_auto,c_fill,fl_lossy/hellofresh_s3/image/HF_Y24_R16_W42_ES_ESSGP30616-2_Main__edit_meat_high-a670615d.jpg" alt=""></div>
+      </div>
+      <div class="project-screen">
+        <div class="project-detail">
+          <div class="project"><img src="https://www.cocinacaserayfacil.net/wp-content/uploads/2020/03/Recetas-faciles-de-cocinar-y-sobrevivir-en-casa-al-coronavirus_2.jpg" alt=""></div>
+          <div class="project"><img src="https://www.elheraldo.hn/binrepository/1260x945/0c0/0d0/none/45933/VUCD/baleadas_5864386_20231025150715.jpg" alt=""></div>
+          <div class="project"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrJS5OhkMoKK7lk1I1pP_Ba2bPUk6R2gxdQw&s" alt=""></div>
+          <div class="project"><img src="https://okdiario.com/img/2024/10/06/comidas-rapidas-y-balanceadas_-resuelvelas-en-menos-de-20-minutos.jpg" alt=""></div>
+          <div class="project"><img src="https://www.finedininglovers.com/es/sites/g/files/xknfdk1706/files/styles/open_graph_image/public/2023-07/10%20comidas%20ra%CC%81pidas%20en%2015%20min.jpg?itok=JbNqRwg4" alt=""></div>
+          <div class="project"><img src="https://i.ytimg.com/vi/syVmHU8RZrA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAhtHRb6onTG2R2du14dkz9GC2v5Q" alt=""></div>
+          <div class="project"><img src="https://media.hellofresh.com/w_3840,q_auto,f_auto,c_fill,fl_lossy/hellofresh_website/es/cms/SEO/recipes/albondigas-caseras-de-cerdo-con-salsa-barbacoa.jpeg" alt=""></div>
+          <div class="project"><img src="https://img.100r.systems/img/cb1899a13c18d8e662cb910a96ce1369.jpg" alt=""></div>
+          <div class="project"><img src="https://venamicocina.com/wp-content/uploads/2023/04/comidas-caseras-espanolas-faciles.jpg" alt=""></div>
+          <div class="project"><img src="https://media.hellofresh.com/w_3840,q_auto,f_auto,c_fill,fl_lossy/hellofresh_s3/image/HF_Y24_R16_W42_ES_ESSGP30616-2_Main__edit_meat_high-a670615d.jpg" alt=""></div>
+        </div>
+        <div class="screen-frame"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENTACIÓN -->
+  <div id="misrecetas-container">
+    <header>
+      <h1>Bienvenido a MisRecetasPro</h1>
+      <p class="subtitle">Descubre, comparte y aprende recetas únicas con nuestra comunidad apasionada por la gastronomía. Un espacio donde la creatividad culinaria no tiene límites.</p>
+    </header>
+
+    <section>
+      <input type="text" id="filtroReceta" placeholder="🔍 Buscar receta por nombre...">
+      <table id="tablaRecetas">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Tiempo</th>
+            <th>Dificultad</th>
+            <th>Favorito ❤️</th>
+          </tr>
+        </thead>
+        <tbody id="contenidoTabla"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- QUIENES SOMOS -->
+  <section class="quienes-somos">
+    <h3>¿Quiénes somos?</h3>
+    <p>MisRecetasPro es mucho más que un simple sitio de recetas; es un espacio diseñado para que los amantes de la gastronomía compartan y descubran nuevas ideas culinarias...</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <h4>🍽️ MisRecetasPro</h4>
+      <p>¡Tu espacio gastronómico favorito!</p>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <p>Tel: +504 1234 5678</p>
+      <p>Instagram: <a href="#">@MisRecetasPro</a></p>
+      <p>X: <a href="#">@MisRecetasPro</a></p>
+      <p>Facebook: <a href="#">MisRecetasPro</a></p>
+    </div>
+    <div>
+      <h4>Ubicación</h4>
+      <p>Honduras, Comayagua</p>
+    </div>
+  </footer>
+
+  <!-- jQuery + Slick JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+
+  <script>
+    // Inicialización de Slick
+    $(document).ready(function(){
+      $('.project-detail').slick({
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: false,
+        asNavFor: '.project-strip',
+        autoplay: true,
+        autoplaySpeed: 3000,
+        fade: true,
+        adaptiveHeight: true
+      });
+
+      $('.project-strip').slick({
+        slidesToShow: 5,
+        slidesToScroll: 1,
+        asNavFor: '.project-detail',
+        dots: false,
+        centerMode: true,
+        focusOnSelect: true,
+        arrows: false,
+        infinite: true
+      });
+    });
+
+    // ===== AUTENTICACIÓN =====
+    let isLoggedIn = false;
+    const authBtn = document.getElementById('authBtn');
+    const authDropdown = document.getElementById('authDropdown');
+
+    authBtn.addEventListener('click', () => {
+      authDropdown.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.auth-menu')) {
+        authDropdown.classList.remove('active');
+      }
+    });
+
+    function handleLogout() {
+      isLoggedIn = false;
+      updateAuthButton();
+      authDropdown.classList.remove('active');
+      console.log('Sesión cerrada');
+      alert('Sesión cerrada');
+    }
+
+    function updateAuthButton() {
+      if (isLoggedIn) {
+        authBtn.textContent = 'Cuenta';
+        authDropdown.innerHTML = `
+          <a href="#">Mi Perfil</a>
+          <a href="#">Mis Recetas</a>
+          <button onclick="handleLogout()">Cerrar Sesión</button>
+        `;
+      } else {
+        authBtn.textContent = 'Iniciar Sesión';
+        authDropdown.innerHTML = `
+          <a href="login.html" onclick="handleLogin('login')">Iniciar Sesión</a>
+          <a href="https://www.google.com/" onclick="handleLogin('register')">Salir</a>
+        `;
+      }
+    }
+
+    updateAuthButton();
+
+    // ===== EFECTO NAVBAR =====
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+  <!-- SDK SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // CONEXIÓN A SUPABASE
+    const SUPABASE_URL = "https://nfiyroohhhdyfgsroupe.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5maXlyb29oaGhkeWZnc3JvdXBlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyNjg4MDcsImV4cCI6MjA3NTg0NDgwN30.TSwvEpZQ7DJsGuiv-z9vTD3Kda53fTA33m4I9r2STo4";
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const tabla = document.getElementById("contenidoTabla");
+    const filtro = document.getElementById("filtroReceta");
+
+    // CARGAR TODAS LAS RECETAS
+    async function cargarRecetas() {
+      const { data, error } = await supabase.from("RECETA").select("*");
+      if (error) {
+        console.error("Error al obtener recetas:", error);
+        return;
+      }
+      mostrarRecetas(data);
+    }
+
+    // MOSTRAR RECETAS
+    function mostrarRecetas(recetas) {
+      tabla.innerHTML = recetas.map(r => `
+        <tr>
+          <td>${r.idReceta}</td>
+          <td>${r.nombre_Receta}</td>
+          <td>${r.descripcion_Receta}</td>
+          <td>${r.tiempo_preparacion}</td>
+          <td>${r.dificultad}</td>
+          <td>
+            <button class="btn-fav" 
+                    data-id="${r.idReceta}" 
+                    data-nombre="${r.nombre_Receta}" 
+                    data-descripcion="${r.descripcion_Receta}">❤️</button>
+            <div id="contador-${r.idReceta}">0</div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // REGISTRAR FAVORITO
+    async function registrarFavorito(idReceta, nombre_Receta, descripcion_Receta) {
+      const idUsuario = 1; 
+
+      const { data: existente } = await supabase
+        .from("RECETA_FAVORITA")
+        .select("*")
+        .eq("idUser", idUsuario)
+        .eq("idReceta", idReceta)
+        .maybeSingle();
+
+      if (existente) {
+        const nuevoContador = (existente.contador || 0) + 1;
+        await supabase
+          .from("RECETA_FAVORITA")
+          .update({ contador: nuevoContador })
+          .eq("id_RECETA_FAVORITA", existente.id_RECETA_FAVORITA);
+
+        document.getElementById(`contador-${idReceta}`).innerText = nuevoContador;
+      } else {
+        await supabase
+          .from("RECETA_FAVORITA")
+          .insert([{
+            idUser: idUsuario,
+            idReceta: idReceta,
+            nombre_receta: nombre_Receta,
+            descripcion_receta: descripcion_Receta,
+            contador: 1
+          }])
+          .select();
+
+        document.getElementById(`contador-${idReceta}`).innerText = 1;
+      }
+    }
+
+    // BOTÓN FAVORITO
+    document.addEventListener("click", (e) => {
+      if (e.target.classList.contains("btn-fav")) {
+        const idReceta = e.target.dataset.id;
+        const nombre = e.target.dataset.nombre;
+        const descripcion = e.target.dataset.descripcion;
+        registrarFavorito(idReceta, nombre, descripcion);
+      }
+    });
+
+    // FILTRO
+    filtro.addEventListener("input", async (e) => {
+      const texto = e.target.value.toLowerCase();
+      const { data } = await supabase.from("RECETA").select("*");
+      const filtradas = data.filter(r => r.nombre_Receta.toLowerCase().includes(texto));
+      mostrarRecetas(filtradas);
+    });
+  
+    cargarRecetas();
+  </script>
+</body>
+</html>
